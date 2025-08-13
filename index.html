@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calsify Pastel Calculator</title>
+    <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+    <div class="calculator-container">
+    <h2 class="title">Calsify</h2>
+    
+    <div class="display">
+        <input type="text" id="expressions" readonly>
+        <div id="result"></div>
+    </div>
+
+    <div class="toggle-buttons">
+        <button id="toggle-history">📝 History</button>
+        <button id="toggle-scientific">🔬 Scientific</button>
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </div>
+
+    <div class="buttons basic-mode">
+    <button data-key="7">7</button>
+    <button data-key="8">8</button>
+    <button data-key="9">9</button>
+    <button data-key="/">/</button>
+
+    <button data-key="4">4</button>
+    <button data-key="5">5</button>
+    <button data-key="6">6</button>
+    <button data-key="*">*</button>
+
+    <button data-key="1">1</button>
+    <button data-key="2">2</button>
+    <button data-key="3">3</button>
+    <button data-key="-">-</button>
+
+    <button data-key="0">0</button>
+    <button data-key=".">.</button>
+    <button data-key="(">(</button>
+    <button data-key=")">)</button>
+
+    <button data-key="%">%</button>
+    <button data-key="Enter">=</button>
+    <button data-key="+">+</button>
+
+    <button data-key="Escape">C</button>
+    <button class="backspace-btn" data-key="Backspace">⌫</button>
+</div>
+
+<div class="buttons scientific-mode hidden">
+    <button data-key="sin">sin</button>
+    <button data-key="cos">cos</button>
+    <button data-key="tan">tan</button>
+    <button data-key="√">√</button>
+    <button data-key="^">^</button>
+    <button data-key="π">π</button>
+    <button data-key="log">log</button>
+    <button data-key="ln">ln</button>
+    <button data-key="exp">exp</button>
+    <button data-key="abs">abs</button>
+</div>
+
+
+    <div class="history-panel" id="history-panel">
+    <h3>History</h3>
+    <ul id="history-list"></ul>
+    <button id="clear-history">Clear History</button>
+</div>
+
+</div>
+
+<script src="backendd.js"></script>
+
+</body>
+</html>

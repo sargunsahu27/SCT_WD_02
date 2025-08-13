@@ -1,0 +1,242 @@
+/* === Light Mode (Default) === */
+/* Page background */
+body {
+    background: linear-gradient(135deg, #ffe0f0, #e0f7ff, #f3ffe0);
+    background-size: 400% 400%;
+    animation: bgAnimation 10s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    transition: background 0.4s, color 0.4s;
+}
+
+/* Background animation */
+@keyframes bgAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Calculator container */
+.calculator-container {
+    background: white;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+    transition: background 0.4s, box-shadow 0.4s;
+    position: relative;
+    z-index: 10;
+}
+
+/* Title */
+.title {
+    margin-bottom: 10px;
+    color: #555;
+    transition: color 0.4s;
+}
+
+/* Display area */
+.display {
+    background: #f7f7f7;
+    border-radius: 12px;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.1);
+    padding: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    transition: background 0.4s, color 0.4s;
+}
+
+.display input {
+    width: 100%;
+    padding: 8px;
+    font-size: 1.4rem;
+    text-align: right;
+    border: none;
+    background: transparent;
+    color: #333;
+    transition: color 0.4s;
+}
+
+/* Result text */
+#result {
+    font-size: 1rem;
+    color: #888;
+    margin-top: 3px;
+    word-break: break-all;
+    transition: color 0.4s;
+}
+
+/* Toggle buttons */
+.toggle-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.toggle-buttons button {
+    flex: 1;
+    margin: 0 3px;
+    padding: 8px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffd6f3, #d6eaff);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out, background 0.3s;
+}
+
+.toggle-buttons button:hover {
+    transform: scale(1.05);
+}
+
+/* Keypad layout */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.buttons button {
+    padding: 12px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffecf5, #e8f7ff);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out, background 0.3s;
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #ffd6f3, #d6eaff);
+}
+
+/* Hidden elements */
+.hidden {
+    display: none !important;
+}
+
+/* History Panel Styling */
+.history-panel {
+    position: fixed;
+    top: 0;
+    right: -300px; /* Hidden by default */
+    width: 300px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05); /* Transparent background */
+    backdrop-filter: blur(8px); /* Glassy blur effect */
+    box-shadow: -2px 0 15px rgba(0, 0, 0, 0.3);
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 15px;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    font-family: inherit;
+    z-index: 999;
+}
+
+/* Show Panel */
+.history-panel.show {
+    right: 0;
+}
+
+/* History List Reset */
+.history-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* History Items */
+.history-panel li {
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    color: black; /* Matches most dark calculator designs */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollbar Styling */
+.history-panel::-webkit-scrollbar {
+    width: 6px;
+}
+.history-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+
+/* === Dark Mode === */
+body.dark {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    background-size: 400% 400%;
+    animation: bgAnimation 10s ease infinite;
+    color: #f5f5f5;
+}
+
+body.dark .calculator-container {
+    background: #22283a;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+body.dark .title {
+    color: #eee;
+}
+
+body.dark .display {
+    background: #2e3550;
+}
+
+body.dark .display input {
+    color: #fff;
+}
+
+body.dark #result {
+    color: #bbb;
+}
+
+body.dark .toggle-buttons button {
+    background: linear-gradient(135deg, #444b6e, #2e3550);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+body.dark .buttons button {
+    background: linear-gradient(135deg, #4a5075, #2e3550);
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+body.dark .buttons button:hover {
+    background: linear-gradient(135deg, #5a6090, #3a4260);
+}
+
+body.dark .history-panel {
+    background: rgba(46, 53, 80, 0.7);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    border-left: 2px solid rgba(255,255,255,0.1);
+}
+
+body.dark .history-panel h3 {
+    color: #fff;
+}
+
+body.dark .history-panel li {
+    color: #ddd;
+}
